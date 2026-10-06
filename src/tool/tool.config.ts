@@ -1,14 +1,18 @@
 import type { ToolConfig } from '@itsjust/core';
 import packageJson from '../../package.json';
 
+/** The version of the template package this tool was built from. */
 export const templateBaseVersion = packageJson.version;
 
+/**
+ * Configuration for the JSON Schema Generator tool.
+ */
 const toolConfig = {
-  id: 'simple-notepad',
-  name: 'Notepad',
-  description: 'A clean, distraction-free notepad. Write, edit, and export your notes instantly.',
-  version: '1.3.0',
-  exportFormats: ['json', 'png', 'jpeg', 'webp', 'pdf'],
+  id: 'json-schema-generator',
+  name: 'JSON Schema Generator',
+  description: 'Generate JSON Schema from sample JSON objects instantly.',
+  version: '1.0.0',
+  exportFormats: ['json'],
   features: {
     export: true,
     autoSave: true,
@@ -18,17 +22,34 @@ const toolConfig = {
     darkMode: true,
   },
   theme: {
-    accent: '#10b981',
-    accentHover: '#059669',
-    accentSubtle: 'rgba(16, 185, 129, 0.08)',
-    brand: 'Notepad',
-    icon: '\u{1F4DD}',
+    accent: '#3b82f6',
+    accentHover: '#2563eb',
+    accentSubtle: 'rgba(59, 130, 246, 0.08)',
+    brand: 'JSON Schema Generator',
+    icon: '\u{1F4C4}' /* 📄 */,
   },
   shortcuts: [
     {
-      title: 'Notepad',
+      title: 'JSON Schema Generator',
       shortcuts: [
-        { keys: 'Ctrl+Shift+E', label: 'Export All', description: 'exports all formats at once' },
+        {
+          keys: 'Ctrl+Enter',
+          label: 'Generate Schema',
+          description: 'generate JSON schema from input',
+        },
+        {
+          keys: 'Ctrl+Shift+C',
+          label: 'Copy Schema',
+          description: 'copy generated schema to clipboard',
+        },
+        { keys: 'Ctrl+Shift+L', label: 'Clear Input', description: 'clear input field' },
+        { keys: 'Ctrl+Shift+S', label: 'Swap Panes', description: 'swap input and output panes' },
+        { keys: 'Ctrl+Z', label: 'Undo', description: 'undo the last change' },
+        {
+          keys: 'Ctrl+Shift+Z',
+          label: 'Redo',
+          description: 'redo a previously undone change',
+        },
       ],
     },
   ],
