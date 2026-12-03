@@ -38,7 +38,13 @@ vi.mock('@itsjust/core', () => ({
   ),
   useTool: () => ({
     state: {
-      data: { text: 'Hello' },
+      data: {
+        inputJson: '{"a":1}',
+        schema: '',
+        title: undefined,
+        complexity: 'strict',
+        includeId: true,
+      },
       setData: mockSetData,
       isDirty: false,
       lastSaved: 'just now',
@@ -54,20 +60,24 @@ vi.mock('@itsjust/core', () => ({
 
 vi.mock('@/tool', () => ({
   toolConfig: {
-    id: 'simple-notepad',
-    name: 'Notepad',
+    id: 'json-schema-generator',
+    name: 'JSON Schema Generator',
+    description: 'Generate a JSON Schema from any JSON sample.',
     version: '1.0.0',
     features: { sidebar: true },
-    theme: { brand: 'Notepad' },
+    theme: { brand: 'JSON Schema Generator' },
   },
   templateBaseVersion: '1.1.0',
-  notepadTool: {
+  jsonSchemaGeneratorTool: {
     serialize: (state: unknown) => JSON.stringify(state),
-    deserialize: () => ({ success: true, data: { text: 'From Shared Url' } }),
+    deserialize: () => ({ success: true, data: { inputJson: '', schema: 'From Shared Url' } }),
   },
-  ToolCanvas: ({ text }: { text: string }) => <div>canvas:{text}</div>,
+  defaultSchemaId: () => 'http://localhost:3000/json-schema-generator.json',
+  generateSchema: () => '{"type":"object"}',
+  computeStats: () => ({ properties: 0, depth: 0, enums: 0, formats: 0 }),
+  ToolCanvas: ({ inputJson }: { inputJson: string }) => <div>canvas:{inputJson}</div>,
   ToolToolbar: () => <div>toolbar</div>,
-  ToolSidebar: ({ text }: { text: string }) => <div>sidebar:{text}</div>,
+  ToolSidebar: () => <div>sidebar</div>,
 }));
 
 describe('app client and help page', () => {

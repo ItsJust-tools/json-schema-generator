@@ -12,7 +12,7 @@ import { cn } from '@/lib/utils';
 import { generateJsonLd, generateToolMetadata } from '@/lib/seo';
 import toolConfig from '@/tool/tool.config';
 import { getPublicSiteUrl, templateMetadata } from '@/tool/template-metadata';
-import { notepadTool } from '@/tool/tool-definition';
+import { jsonSchemaGeneratorTool } from '@/tool/tool-definition';
 import { ToolCanvas } from '@/tool/components/tool-canvas';
 import { ToolSidebar } from '@/tool/components/tool-sidebar';
 import { ToolToolbar } from '@/tool/components/tool-toolbar';
@@ -92,25 +92,29 @@ describe('app and seo', () => {
   it('covers tool definition and helper exports', async () => {
     expect(cn('a', undefined, 'b', false, null, 'c')).toBe('a b c');
     expect(getPublicSiteUrl()).toBe('http://localhost:3000');
-    expect(notepadTool.deserialize({ text: 'x' })).toEqual({
+    expect(jsonSchemaGeneratorTool.deserialize({ schema: 'x' })).toEqual({
       success: true,
-      data: { text: 'x' },
+      data: { inputJson: '', schema: 'x' },
     });
-    expect(notepadTool.deserialize({ nope: true })).toEqual({
+    expect(jsonSchemaGeneratorTool.deserialize({ nope: true })).toEqual({
       success: false,
-      error: 'Invalid data format: expected { text: string, title?: string }',
+      error:
+        'Invalid data format: expected { inputJson?: string, schema?: string, title?: string, complexity?: "strict"|"loose", includeId?: boolean }',
     });
-    expect(notepadTool.serialize({ text: 'x' })).toContain('"text": "x"');
-    expect(notepadTool.deserialize({ text: 'x', title: 'My Note' })).toEqual({
+    expect(jsonSchemaGeneratorTool.serialize({ inputJson: '', schema: 'x' })).toContain(
+      '\"schema\": \"x\"'
+    );
+    expect(jsonSchemaGeneratorTool.deserialize({ schema: 'x', title: 'My Schema' })).toEqual({
       success: true,
-      data: { text: 'x', title: 'My Note' },
+      data: { inputJson: '', schema: 'x', title: 'My Schema' },
     });
-    const exporters = notepadTool.exporters ?? [];
-    expect(exporters).toHaveLength(4);
-    const first = exporters[0];
-    expect(first).toBeDefined();
-    if (!first) throw new Error('missing exporter');
-    const png = await (first.loader as ExporterLoader)();
+    const exporters = jsonSchemaGeneratorTool.exporters ?? [];
+    expect(exporters).toHaveLength(5);
+    expect(exporters[0]?.format).toBe('json');
+    const pngEntry = exporters.find((e) => e.format === 'png');
+    expect(pngEntry).toBeDefined();
+    if (!pngEntry) throw new Error('missing png exporter');
+    const png = await (pngEntry.loader as ExporterLoader)();
     const resolved = 'default' in png ? png.default : png.exporter;
     expect(resolved.format).toBe('png');
   });
@@ -119,13 +123,20 @@ describe('app and seo', () => {
     render(
       <>
         <ToolToolbar />
-        <ToolSidebar text="Hello world" fontSize={16} onFontSizeChange={() => {}} />
-        <ToolCanvas text="" fontSize={16} />
+        <ToolSidebar
+          inputLength={11}
+          schemaStats={{ properties: 2, depth: 1, enums: 0, formats: 0 }}
+          complexity="strict"
+          includeId
+          onComplexityChange={() => {}}
+          onIncludeIdChange={() => {}}
+        />
+        <ToolCanvas inputJson="" schema="" />
       </>
     );
 
-    expect(screen.getByRole('link', { name: 'Open help page' })).toBeInTheDocument();
-    expect(screen.getByText('11')).toBeInTheDocument(); // char count for "Hello world"
-    expect(screen.getByRole('application', { name: 'Notepad canvas' })).toBeInTheDocument();
+    expect(screen.getByTestId('preset-profile')).toBeInTheDocument();
+    expect(screen.getByText('11')).toBeInTheDocument(); // input char count
+    expect(screen.getByRole('application', { name: 'Schema canvas' })).toBeInTheDocument();
   });
 });

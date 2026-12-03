@@ -1,84 +1,107 @@
 'use client';
 
+import type { SchemaPreset } from '../types';
+import { PRESETS } from '../schema-generator';
+import type { SchemaStats } from '../schema-generator';
+
 interface ToolSidebarProps {
-  text: string;
-  fontSize?: number;
-  onFontSizeChange?: (delta: number) => void;
+  inputLength: number;
+  schemaStats: SchemaStats;
+  complexity: 'strict' | 'loose';
+  includeId: boolean;
+  onComplexityChange?: (value: 'strict' | 'loose') => void;
+  onIncludeIdChange?: (value: boolean) => void;
+  onPreset?: (json: string) => void;
 }
 
-function countWords(text: string): number {
-  const trimmed = text.trim();
-  if (!trimmed) return 0;
-  return trimmed.split(/\s+/).length;
-}
-
-function countChars(text: string): number {
-  return text.length;
-}
-
-function countLines(text: string): number {
-  if (!text) return 0;
-  return text.split('\n').length;
-}
-
-export function ToolSidebar({ text, fontSize, onFontSizeChange }: ToolSidebarProps) {
-  const words = countWords(text);
-  const chars = countChars(text);
-  const lines = countLines(text);
-  const charsNoSpaces = text.replace(/\s/g, '').length;
-
+export function ToolSidebar({
+  inputLength,
+  schemaStats,
+  complexity,
+  includeId,
+  onComplexityChange,
+  onIncludeIdChange,
+  onPreset,
+}: ToolSidebarProps) {
+  const presets: SchemaPreset[] = PRESETS;
   return (
-    <div className="notepad-sidebar">
+    <div className="schema-sidebar">
       <div className="sidebar-section">
-        <h3>Document Stats</h3>
+        <h3>Schema Stats</h3>
         <dl className="stats-list">
           <div className="stat-row">
-            <dt>Words</dt>
-            <dd>{words.toLocaleString()}</dd>
+            <dt>Input characters</dt>
+            <dd>{inputLength.toLocaleString()}</dd>
           </div>
           <div className="stat-row">
-            <dt>Characters</dt>
-            <dd>{chars.toLocaleString()}</dd>
+            <dt>Properties</dt>
+            <dd>{schemaStats.properties.toLocaleString()}</dd>
           </div>
           <div className="stat-row">
-            <dt>Characters (no spaces)</dt>
-            <dd>{charsNoSpaces.toLocaleString()}</dd>
+            <dt>Max depth</dt>
+            <dd>{schemaStats.depth}</dd>
           </div>
           <div className="stat-row">
-            <dt>Lines</dt>
-            <dd>{lines.toLocaleString()}</dd>
+            <dt>Enums detected</dt>
+            <dd>{schemaStats.enums}</dd>
+          </div>
+          <div className="stat-row">
+            <dt>Format hints</dt>
+            <dd>{schemaStats.formats}</dd>
           </div>
         </dl>
       </div>
 
-      {fontSize !== undefined && onFontSizeChange && (
-        <div className="sidebar-section">
-          <h3>Font Size</h3>
-          <div className="sidebar-font-controls">
-            <button
-              type="button"
-              className="font-btn"
-              onClick={() => onFontSizeChange(-2)}
-              aria-label="Decrease font size"
-              title="Decrease font size"
-            >
-              A−
-            </button>
-            <span className="font-size-display" aria-live="polite">
-              {fontSize}px
-            </span>
-            <button
-              type="button"
-              className="font-btn"
-              onClick={() => onFontSizeChange(2)}
-              aria-label="Increase font size"
-              title="Increase font size"
-            >
-              A+
-            </button>
-          </div>
+      <div className="sidebar-section">
+        <h3>Options</h3>
+        <div className="sidebar-option">
+          <label htmlFor="complexity-select">Complexity</label>
+          <select
+            id="complexity-select"
+            className="sidebar-select"
+            value={complexity}
+            onChange={(e) => onComplexityChange?.(e.target.value === 'loose' ? 'loose' : 'strict')}
+            aria-label="Schema complexity"
+            data-testid="complexity-select"
+          >
+            <option value="strict">Strict (constraints &amp; enums)</option>
+            <option value="loose">Loose (types only)</option>
+          </select>
         </div>
-      )}
+        <div className="sidebar-option">
+          <label htmlFor="include-id-toggle" className="sidebar-checkbox-label">
+            <input
+              id="include-id-toggle"
+              type="checkbox"
+              className="sidebar-checkbox"
+              checked={includeId}
+              onChange={(e) => onIncludeIdChange?.(e.target.checked)}
+              aria-label="Include $schema and $id header"
+              data-testid="include-id-toggle"
+            />
+            Include $schema/$id header
+          </label>
+        </div>
+      </div>
+
+      <div className="sidebar-section">
+        <h3>Samples</h3>
+        <div className="preset-list">
+          {presets.map((preset) => (
+            <button
+              key={preset.id}
+              type="button"
+              className="preset-btn"
+              onClick={() => onPreset?.(preset.json)}
+              aria-label={`Load sample: ${preset.label}`}
+              title={preset.label}
+              data-testid={`preset-${preset.id}`}
+            >
+              {preset.label}
+            </button>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

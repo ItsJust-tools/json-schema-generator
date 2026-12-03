@@ -1,12 +1,12 @@
-# itsjust — Single-Purpose Tool Template
+# JSON Schema Generator
 
-[![Use this template](https://img.shields.io/badge/Use%20this%20template-2ea043?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ItsJust-tools/template/generate)
-[![CI](https://github.com/ItsJust-tools/template/actions/workflows/ci.yml/badge.svg)](https://github.com/ItsJust-tools/template/actions/workflows/ci.yml)
+[![CI](https://github.com/ItsJust-tools/json-schema-generator/actions/workflows/ci.yml/badge.svg)](https://github.com/ItsJust-tools/json-schema-generator/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![GitHub stars](https://img.shields.io/github/stars/ItsJust-tools/json-schema-generator?style=social)](https://github.com/ItsJust-tools/json-schema-generator)
 
-A Next.js template for building specialized single-purpose web tools. Each tool does ONE thing well — no bloat, no signups, no confusing menus.
+Generate a JSON Schema (draft 2020-12) from any JSON sample — 100% client-side, no server, no accounts. Paste a sample document and the schema is generated instantly as you type, with inferred types, format detection (`email`, `uuid`, `uri`, `date`, `date-time`, `hostname`), enum collapsing for low-cardinality strings, and strict/loose complexity modes.
 
-**Live example:** [itsjust.tools](https://itsjust.tools)
+**Live tool:** [json-schema-generator.itsjust.tools](https://json-schema-generator.itsjust.tools)
 
 ## Why?
 
@@ -32,7 +32,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to see the example notepad tool.
+Open [http://localhost:3000](http://localhost:3000) to see the JSON Schema Generator tool.
 
 ## Project Structure
 
@@ -232,9 +232,14 @@ This section is the **canonical source of truth** for data contracts. All docume
 ```json
 {
   "$schema": "itsjust-tool",
-  "toolId": "simple-notepad",
+  "toolId": "json-schema-generator",
   "version": "1.0",
-  "content": { "text": "...", "title": "My Note" },
+  "content": {
+    "inputJson": "{\"name\": \"Ada\"}",
+    "schema": "{...}",
+    "complexity": "strict",
+    "includeId": true
+  },
   "createdAt": "2026-04-22T...",
   "metadata": { "schemaVersion": "1.0" }
 }

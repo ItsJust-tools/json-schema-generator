@@ -1,14 +1,14 @@
 {
-  "name": "template",
-  "version": "1.4.0",
+  "name": "json-schema-generator",
+  "version": "1.0.0",
   "private": true,
-  "description": "A Next.js template for building specialized single-purpose web tools. Each tool does ONE thing well.",
+  "description": "Generate a JSON Schema from any JSON sample — 100% client-side, no server, no accounts.",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ItsJust-tools/template.git"
+    "url": "git+https://github.com/ItsJust-tools/json-schema-generator.git"
   },
-  "homepage": "https://github.com/ItsJust-tools/template",
+  "homepage": "https://json-schema-generator.itsjust.tools",
   "workspaces": [
     "packages/*"
   ],
@@ -62,7 +62,7 @@
     "@vitejs/plugin-react": "^6.0.2",
     "@vitest/coverage-v8": "^4.1.11",
     "depcheck": "^1.4.7",
-    "eslint": "^10",
+    "eslint": "9.39.2",
     "eslint-config-next": "^16.2.9",
     "husky": "^9.1.7",
     "jsdom": "^29.1.1",

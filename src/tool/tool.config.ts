@@ -10,9 +10,10 @@ export const templateBaseVersion = packageJson.version;
 const toolConfig = {
   id: 'json-schema-generator',
   name: 'JSON Schema Generator',
-  description: 'Generate JSON Schema from sample JSON objects instantly.',
+  description:
+    'Generate a JSON Schema from any JSON sample — 100% client-side, no server, no accounts.',
   version: '1.0.0',
-  exportFormats: ['json'],
+  exportFormats: ['json', 'png', 'jpeg', 'webp', 'pdf'],
   features: {
     export: true,
     autoSave: true,
@@ -43,7 +44,6 @@ const toolConfig = {
           description: 'copy generated schema to clipboard',
         },
         { keys: 'Ctrl+Shift+L', label: 'Clear Input', description: 'clear input field' },
-        { keys: 'Ctrl+Shift+S', label: 'Swap Panes', description: 'swap input and output panes' },
         { keys: 'Ctrl+Z', label: 'Undo', description: 'undo the last change' },
         {
           keys: 'Ctrl+Shift+Z',

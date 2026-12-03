@@ -1,41 +1,50 @@
 'use client';
 
-import { useCallback } from 'react';
-
 interface ToolCanvasProps {
-  text: string;
-  fontSize: number;
-  readOnly?: boolean;
+  inputJson: string;
+  schema: string;
+  isError?: boolean;
   canvasRef?: React.RefObject<HTMLDivElement | null>;
-  onChange?: (text: string) => void;
+  onInputJsonChange?: (text: string) => void;
 }
 
 export function ToolCanvas({
-  text,
-  fontSize,
-  readOnly = false,
+  inputJson,
+  schema,
+  isError = false,
   canvasRef,
-  onChange,
+  onInputJsonChange,
 }: ToolCanvasProps) {
-  const handleChange = useCallback(
-    (e: React.ChangeEvent<HTMLTextAreaElement>) => {
-      onChange?.(e.target.value);
-    },
-    [onChange]
-  );
-
   return (
-    <div ref={canvasRef} className="notepad-canvas" role="application" aria-label="Notepad canvas">
-      <textarea
-        className="notepad-textarea"
-        value={text}
-        onChange={handleChange}
-        readOnly={readOnly}
-        placeholder="Start typing your notes here..."
-        aria-label="Note text"
-        spellCheck={false}
-        style={{ fontSize: `${fontSize}px` }}
-      />
+    <div ref={canvasRef} className="schema-canvas" role="application" aria-label="Schema canvas">
+      <div className="schema-pane schema-pane-input">
+        <label className="schema-pane-label" htmlFor="json-input">
+          Sample JSON
+        </label>
+        <textarea
+          id="json-input"
+          className="schema-textarea"
+          value={inputJson}
+          onChange={(e) => onInputJsonChange?.(e.target.value)}
+          placeholder={'Paste JSON, e.g. {"name": "Ada"}'}
+          aria-label="Sample JSON input"
+          spellCheck={false}
+          data-testid="json-input"
+        />
+      </div>
+      <div className="schema-pane schema-pane-output">
+        <span className="schema-pane-label" data-testid="schema-label">
+          Generated Schema
+        </span>
+        <pre
+          className={`schema-output${isError ? ' schema-output-error' : ''}`}
+          data-testid="schema-output"
+          aria-label="Generated JSON Schema"
+          role={isError ? 'alert' : undefined}
+        >
+          {schema || 'Schema appears here as you paste JSON.'}
+        </pre>
+      </div>
     </div>
   );
 }

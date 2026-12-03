@@ -1,8 +1,10 @@
 export { default as toolConfig } from './tool.config';
 export { templateBaseVersion } from './tool.config';
 export { templateMetadata, getPublicSiteUrl } from './template-metadata';
-export { notepadTool } from './tool-definition';
+export { jsonSchemaGeneratorTool, defaultSchemaId } from './tool-definition';
+export { generateSchema, computeStats, detectFormat, PRESETS } from './schema-generator';
+export type { SchemaComplexity, SchemaStats, GenerateOptions } from './schema-generator';
 export { ToolCanvas } from './components/tool-canvas';
 export { ToolToolbar } from './components/tool-toolbar';
 export { ToolSidebar } from './components/tool-sidebar';
-export type { NotepadState } from './types';
+export type { JsonSchemaGeneratorState, SchemaPreset } from './types';

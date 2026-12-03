@@ -6,6 +6,7 @@ import {
   createCanvasExporter,
 } from '@/tool/exporters/utils';
 import pdfExporter from '@/tool/exporters/pdf';
+import jsonExporter from '@/tool/exporters/json';
 import type { ExportOptions } from '@itsjust/core';
 
 const toBlobMock = vi.fn();
@@ -124,7 +125,7 @@ describe('exporters', () => {
     it('renders image via html-to-image with correct options', async () => {
       const wrapper = document.createElement('div');
       const el = document.createElement('div');
-      el.className = 'notepad-canvas';
+      el.className = 'schema-canvas';
       Object.defineProperty(el, 'offsetWidth', { value: 300, writable: true });
       wrapper.appendChild(el);
       document.body.appendChild(wrapper);
@@ -156,7 +157,7 @@ describe('exporters', () => {
 
     it('expands textarea to capture full scrolled content', async () => {
       const container = document.createElement('div');
-      container.className = 'notepad-canvas';
+      container.className = 'schema-canvas';
       Object.defineProperty(container, 'offsetWidth', { value: 300, writable: true });
 
       const textarea = document.createElement('textarea');
@@ -189,7 +190,7 @@ describe('exporters', () => {
     it('inlines computed background color on the element', async () => {
       const wrapper = document.createElement('div');
       const el = document.createElement('div');
-      el.className = 'notepad-canvas';
+      el.className = 'schema-canvas';
       Object.defineProperty(el, 'offsetWidth', { value: 300, writable: true });
       // Simulate a dark-theme background
       el.style.backgroundColor = 'rgb(28, 34, 51)';
@@ -240,7 +241,7 @@ describe('exporters', () => {
 
     it('throws when blob creation returns null', async () => {
       const el = document.createElement('div');
-      el.className = 'notepad-canvas';
+      el.className = 'schema-canvas';
       Object.defineProperty(el, 'offsetWidth', { value: 300, writable: true });
       document.body.appendChild(el);
 
@@ -253,7 +254,7 @@ describe('exporters', () => {
 
     it('throws when image loading fails', async () => {
       const el = document.createElement('div');
-      el.className = 'notepad-canvas';
+      el.className = 'schema-canvas';
       Object.defineProperty(el, 'offsetWidth', { value: 300, writable: true });
       document.body.appendChild(el);
 
@@ -288,7 +289,7 @@ describe('exporters', () => {
     it('restores DOM position even when export fails', async () => {
       const wrapper = document.createElement('div');
       const el = document.createElement('div');
-      el.className = 'notepad-canvas';
+      el.className = 'schema-canvas';
       Object.defineProperty(el, 'offsetWidth', { value: 300, writable: true });
       wrapper.appendChild(el);
       document.body.appendChild(wrapper);
@@ -305,7 +306,7 @@ describe('exporters', () => {
 
     it('restores original styles even when export fails', async () => {
       const el = document.createElement('div');
-      el.className = 'notepad-canvas';
+      el.className = 'schema-canvas';
       el.style.overflow = 'auto';
       el.style.height = '500px';
       Object.defineProperty(el, 'offsetWidth', { value: 300, writable: true });
@@ -331,7 +332,7 @@ describe('exporters', () => {
 
     it('does not check abort after toBlob resolves', async () => {
       const el = document.createElement('div');
-      el.className = 'notepad-canvas';
+      el.className = 'schema-canvas';
       Object.defineProperty(el, 'offsetWidth', { value: 300, writable: true });
       document.body.appendChild(el);
 
@@ -354,7 +355,7 @@ describe('exporters', () => {
 
     it('uses default pixel ratio of 2 when scale is not provided', async () => {
       const el = document.createElement('div');
-      el.className = 'notepad-canvas';
+      el.className = 'schema-canvas';
       Object.defineProperty(el, 'offsetWidth', { value: 300, writable: true });
       document.body.appendChild(el);
 
@@ -375,7 +376,7 @@ describe('exporters', () => {
 
     it('exports empty textarea without error', async () => {
       const container = document.createElement('div');
-      container.className = 'notepad-canvas';
+      container.className = 'schema-canvas';
       Object.defineProperty(container, 'offsetWidth', { value: 300, writable: true });
 
       const textarea = document.createElement('textarea');
@@ -399,7 +400,7 @@ describe('exporters', () => {
 
     it('handles textarea with special characters', async () => {
       const container = document.createElement('div');
-      container.className = 'notepad-canvas';
+      container.className = 'schema-canvas';
       Object.defineProperty(container, 'offsetWidth', { value: 300, writable: true });
 
       const textarea = document.createElement('textarea');
@@ -448,7 +449,7 @@ describe('exporters', () => {
   describe('createCanvasExporter', () => {
     it('creates image exporter success and failure results', async () => {
       const el = document.createElement('div');
-      el.className = 'notepad-canvas';
+      el.className = 'schema-canvas';
 
       toBlobMock.mockResolvedValue(new Blob(['fake-image'], { type: 'image/png' }));
 
@@ -478,7 +479,7 @@ describe('exporters', () => {
 
     it('passes format-specific mime type and quality to canvas toBlob', async () => {
       const el = document.createElement('div');
-      el.className = 'notepad-canvas';
+      el.className = 'schema-canvas';
 
       toBlobMock.mockResolvedValue(new Blob(['fake-image'], { type: 'image/png' }));
 
@@ -503,7 +504,7 @@ describe('exporters', () => {
 
     it('uses default filename with timestamp when none provided', async () => {
       const el = document.createElement('div');
-      el.className = 'notepad-canvas';
+      el.className = 'schema-canvas';
 
       toBlobMock.mockResolvedValue(new Blob(['fake-image'], { type: 'image/png' }));
 
@@ -520,7 +521,7 @@ describe('exporters', () => {
 
     it('produces correct ExportResult shape on success', async () => {
       const el = document.createElement('div');
-      el.className = 'notepad-canvas';
+      el.className = 'schema-canvas';
 
       toBlobMock.mockResolvedValue(new Blob(['fake-image'], { type: 'image/png' }));
 
@@ -546,7 +547,7 @@ describe('exporters', () => {
 
     it('produces correct ExportResult shape on failure', async () => {
       const el = document.createElement('div');
-      el.className = 'notepad-canvas';
+      el.className = 'schema-canvas';
 
       toBlobMock.mockResolvedValue(null);
 
@@ -670,6 +671,69 @@ describe('exporters', () => {
       expect(capturedHtml).toContain('Test paragraph');
 
       appendChildSpy.mockRestore();
+    });
+  });
+
+  describe('jsonExporter', () => {
+    it('exports the schema pane content, not the input', async () => {
+      const canvas = document.createElement('div');
+      canvas.className = 'schema-canvas';
+      const textarea = document.createElement('textarea');
+      textarea.value = '{"input": "value"}';
+      const pre = document.createElement('pre');
+      pre.className = 'schema-output';
+      pre.textContent = '{"type": "object"}';
+      canvas.appendChild(textarea);
+      canvas.appendChild(pre);
+      const result = await jsonExporter.export(
+        canvas,
+        makeOptions({ format: 'json', filename: 'schema.json' })
+      );
+      expect(result.success).toBe(true);
+      expect(JSON.parse(result.data as string)).toEqual({ type: 'object' });
+      expect(result.filename).toBe('schema.json');
+      expect(result.data).not.toContain('"input"');
+    });
+
+    it('pretty-prints valid schema text with trailing newline', async () => {
+      const canvas = document.createElement('div');
+      const pre = document.createElement('pre');
+      pre.className = 'schema-output';
+      pre.textContent = '{"a":1,"b":2}';
+      canvas.appendChild(pre);
+      const result = await jsonExporter.export(canvas, makeOptions({ format: 'json' }));
+      expect(result.success).toBe(true);
+      expect(result.data).toBe('{\n  "a": 1,\n  "b": 2\n}\n');
+    });
+
+    it('keeps raw text when the pane is not valid JSON', async () => {
+      const canvas = document.createElement('div');
+      const pre = document.createElement('pre');
+      pre.className = 'schema-output';
+      pre.textContent = '{"error": "Invalid JSON: unable to parse input"}';
+      canvas.appendChild(pre);
+      const result = await jsonExporter.export(canvas, makeOptions({ format: 'json' }));
+      expect(result.success).toBe(true);
+      expect(result.data).toContain('Invalid JSON');
+    });
+
+    it('falls back gracefully when the schema pane is missing', async () => {
+      const canvas = document.createElement('div');
+      const result = await jsonExporter.export(canvas, makeOptions({ format: 'json' }));
+      expect(result.success).toBe(true);
+      expect(result.data).toBe('');
+    });
+
+    it('propagates abort errors as failed results', async () => {
+      const controller = new AbortController();
+      controller.abort();
+      const canvas = document.createElement('div');
+      const result = await jsonExporter.export(canvas, {
+        ...makeOptions({ format: 'json' }),
+        signal: controller.signal,
+      });
+      expect(result.success).toBe(false);
+      expect(result.error).toBeTruthy();
     });
   });
 });
